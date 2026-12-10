@@ -84,3 +84,20 @@ database/
 | GET | /api/feed | – | activity feed |
 | GET | /api/meta/colleges, /categories, /db-overview | – | lookup data |
 | GET | /api/health | – | DB connection check |
+
+## Deploying to Vercel
+
+The repo deploys as **one Vercel project**:
+
+- `frontend/` is built with Vite and served as static files.
+- `api/index.js` runs the same Express app (`backend/src/app.js`) as a serverless function for every `/api/*` request.
+
+Vercel cannot host MySQL itself, so the API needs a cloud MySQL 8 database (e.g. Aiven or Railway) that allows stored procedures, triggers and events:
+
+1. Create the database, then run `database/install.sql` against it as the admin user. In `08_dcl.sql`, change `'localhost'` to `'%'` so `bolbet_app` can log in from Vercel.
+2. In the Vercel project, go to **Settings → Environment Variables** and set:
+   - `DB_HOST`, `DB_PORT`, `DB_USER=bolbet_app`, `DB_PASSWORD`, `DB_NAME=bolbet`
+   - `DB_SSL=true`, plus `DB_SSL_CA` if your provider gives you a CA certificate
+3. Redeploy (`vercel deploy --prod`).
+
+Until the database is configured, the site loads but shows "Can't reach the BOLBET server".

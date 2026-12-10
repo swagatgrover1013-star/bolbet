@@ -4,8 +4,9 @@ import { env } from "./env.js";
 /* One connection pool for the whole API. */
 export const pool = mysql.createPool({
   ...env.db,
+  ssl: env.ssl,
   allowPublicKeyRetrieval: env.allowPublicKeyRetrieval,
-  connectionLimit: 10,
+  connectionLimit: process.env.VERCEL ? 3 : 10,   // serverless: keep few connections per instance
   decimalNumbers: true,     // return DECIMAL / SUM() results as numbers, not strings
   dateStrings: false
 });
