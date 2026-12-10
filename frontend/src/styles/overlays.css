@@ -1,0 +1,42 @@
+/* =========================================================
+   UNDER THE HOOD, MODAL, TOASTS, FOOTER
+   ========================================================= */
+pre.code{ background:var(--bg); border:1px solid var(--border); border-radius:14px; padding:16px;
+  font-family:'Space Mono',monospace; font-size:12px; color:var(--text-dim); overflow:auto; max-height:460px; }
+.log-row{ display:flex; gap:14px; font-family:'Space Mono',monospace; font-size:12.5px;
+  padding:10px 12px; border-bottom:1px solid var(--border); }
+.log-row:last-child{ border-bottom:none; }
+.log-row .t{ color:var(--text-dim); } .log-row .type{ color:var(--lime); word-break:break-all; }
+.log-row .n{ margin-left:auto; color:var(--lime); }
+.hook-table{ width:100%; border-collapse:collapse; font-size:13.5px; }
+.hook-table td{ padding:12px 14px; border-bottom:1px solid var(--border); vertical-align:top; }
+.hook-table td:first-child{ font-family:'Space Mono',monospace; color:var(--lime); white-space:nowrap; }
+.hook-table td:last-child{ color:var(--text-dim); }
+
+.overlay{ display:flex; position:fixed; inset:0; background:rgba(8,7,14,.8);
+  align-items:center; justify-content:center; z-index:100; padding:20px; animation:fade .15s ease; }
+.modal{ background:var(--bg-alt); border:1px solid var(--border); border-radius:22px;
+  padding:30px; width:100%; max-height:92vh; overflow:auto; animation:pop .2s ease; }
+.modal h3{ font-size:24px; margin-bottom:6px; }
+.modal .hint{ color:var(--text-dim); font-size:13.5px; margin-bottom:18px; }
+.modal-buttons{ display:flex; gap:10px; margin-top:22px; }
+.modal-buttons > *{ flex:1; }
+.share-canvas{ width:100%; border-radius:14px; margin:14px 0; }
+@keyframes fade{ from{ opacity:0; } }
+@keyframes pop{ from{ opacity:0; transform:translateY(8px) scale(.98); } to{ opacity:1; transform:none; } }
+.toasts{ position:fixed; bottom:24px; left:50%; transform:translateX(-50%); display:flex; flex-direction:column;
+  gap:8px; z-index:200; align-items:center; max-width:92vw; }
+.toast{ background:var(--lime); color:var(--bg); font-weight:800; font-size:14px; padding:12px 20px;
+  border-radius:999px; cursor:pointer; animation:pop .25s ease; box-shadow:0 10px 30px rgba(0,0,0,.4); text-align:center; }
+.toast.error{ background:var(--pink); color:#fff; }
+.toast.info{ background:var(--cyan); }
+footer{ text-align:center; padding:70px 24px 30px; color:var(--text-dim); font-size:13px; }
+footer .name{ font-size:20px; font-weight:800; color:var(--text); margin-bottom:8px; font-family:'Bricolage Grotesque'; }
+footer .name span{ color:var(--lime); }
+footer p + p{ margin-top:6px; }
+
+@media(max-width:640px){
+  .profile .numbers{ margin-left:0; gap:20px; }
+  .hero{ padding-top:60px; }
+  .section h2{ font-size:28px; }
+}

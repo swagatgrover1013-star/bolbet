@@ -1,0 +1,18 @@
+/* =========================================================
+   LOADING / ERROR / EMPTY STATES
+   ========================================================= */
+.spinner{ width:18px; height:18px; border:2.5px solid currentColor; border-right-color:transparent;
+  border-radius:50%; display:inline-block; animation:spin .7s linear infinite; vertical-align:middle; }
+@keyframes spin{ to{ transform:rotate(360deg); } }
+.skeleton{ background:linear-gradient(90deg, var(--surface) 25%, var(--surface-2) 50%, var(--surface) 75%);
+  background-size:200% 100%; animation:shimmer 1.2s infinite; border-radius:20px; min-height:200px; border:1px solid var(--border); }
+@keyframes shimmer{ to{ background-position:-200% 0; } }
+.state-box{ grid-column:1/-1; text-align:center; padding:44px 20px; background:var(--surface);
+  border:1px dashed var(--border); border-radius:20px; color:var(--text-dim); font-size:14px; }
+.state-box.error{ border-color:rgba(255,62,160,.55); }
+.state-box h4{ color:var(--text); font-size:18px; margin-bottom:6px; }
+.state-box .btn, .state-box .btn-outline{ margin-top:16px; }
+.load-row{ display:flex; justify-content:center; align-items:center; gap:10px; padding:28px; color:var(--text-dim); font-size:14px; }
+.sentinel{ height:2px; }
+.credit{ font-size:12px; color:var(--text-dim); margin-top:24px; text-align:center; }
+.credit a{ text-decoration:underline; }

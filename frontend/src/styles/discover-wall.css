@@ -1,0 +1,35 @@
+/* =========================================================
+   DISCOVER (TV shows), WALL (posts), GITHUB
+   ========================================================= */
+.show{ background:var(--surface); border:1px solid var(--border); border-radius:20px; padding:14px;
+  display:grid; grid-template-columns:100px 1fr; gap:14px; }
+.show img, .show .no-img{ width:100px; height:140px; object-fit:cover; border-radius:12px; background:var(--surface-2); }
+.show .no-img{ display:grid; place-items:center; color:var(--text-dim); }
+.show h4{ font-size:16px; line-height:1.25; margin-bottom:4px; }
+.show .meta{ font-size:11.5px; color:var(--text-dim); font-family:'Space Mono',monospace; margin-bottom:8px; }
+.show .meta .running{ color:var(--lime); } .show .meta .ended{ color:var(--pink); }
+.show .summary{ font-size:12.5px; color:var(--text-dim); line-height:1.5; margin-top:8px;
+  display:-webkit-box; -webkit-line-clamp:3; -webkit-box-orient:vertical; overflow:hidden; }
+.show-actions{ display:flex; gap:8px; margin-top:10px; flex-wrap:wrap; }
+.post{ background:var(--surface); border:1px solid var(--border); border-radius:20px; padding:20px;
+  display:flex; flex-direction:column; gap:10px; transition:opacity .2s; }
+.post.mine{ border-color:rgba(198,255,61,.4); }
+.post.busy{ opacity:.5; pointer-events:none; }
+.post-head{ display:flex; align-items:center; gap:10px; }
+.post-head img{ width:34px; height:34px; border-radius:50%; }
+.post-head .who{ font-weight:700; font-size:13.5px; }
+.post-head .when{ font-size:11.5px; color:var(--text-dim); }
+.post h4{ font-size:16px; line-height:1.35; }
+.post p{ font-size:13.5px; color:var(--text-dim); line-height:1.6; }
+.post-actions{ display:flex; gap:8px; margin-top:auto; align-items:center; flex-wrap:wrap; }
+.react.liked{ color:var(--pink); border-color:rgba(255,62,160,.5); }
+.gh{ display:flex; gap:18px; align-items:center; flex-wrap:wrap; }
+.gh > img{ width:84px; height:84px; border-radius:50%; border:3px solid var(--cyan); }
+.gh h3{ font-size:22px; }
+.gh .handle{ color:var(--text-dim); font-family:'Space Mono',monospace; font-size:13px; }
+.gh .bio{ color:var(--text-dim); font-size:14px; margin-top:6px; max-width:520px; }
+.gh-stats{ display:flex; gap:24px; margin-top:12px; flex-wrap:wrap; }
+.gh-stats b{ display:block; font-size:20px; font-family:'Bricolage Grotesque'; }
+.gh-stats span{ font-size:11px; color:var(--text-dim); text-transform:uppercase; }
+.repo h4{ font-size:15px; display:flex; justify-content:space-between; gap:10px; }
+.repo .lang{ font-size:12px; color:var(--text-dim); margin-top:10px; display:flex; gap:14px; }
