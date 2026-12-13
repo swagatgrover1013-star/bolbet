@@ -22,7 +22,7 @@ export default function HowPage() {
       </div>
       <div className="hero-buttons" style={{ justifyContent: "flex-start" }}>
         <Link to="/join" className="btn">Join free</Link>
-        <Link to="/lab" className="btn-outline">See how it's built</Link>
+        <Link to="/lab" className="btn-outline">See how it’s built</Link>
       </div>
     </Section>
   );

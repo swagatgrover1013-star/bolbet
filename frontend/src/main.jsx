@@ -9,6 +9,10 @@ import { ToastProvider } from "./context/ToastContext";
 import { AuthProvider } from "./context/AuthContext";
 import { ComposerProvider } from "./context/ComposerContext";
 import "./styles/index.css";
+import { config } from "./config/appConfig";
+import { ROUTER_FUTURE } from "./routes";
+
+document.title = config.appName + " — bet on the chaos";
 
 /*
  * Providers wrap the app so every component can reach them:
@@ -18,7 +22,7 @@ import "./styles/index.css";
 ReactDOM.createRoot(document.getElementById("root")).render(
   <React.StrictMode>
     <Provider store={store}>
-      <HashRouter>
+      <HashRouter future={ROUTER_FUTURE}>
         <SettingsProvider>
           <ToastProvider>
             <AuthProvider>

@@ -1,5 +1,9 @@
 # BOLBET
 
+[![CI](https://github.com/swagatgrover1013-star/bolbet/actions/workflows/ci.yml/badge.svg)](https://github.com/swagatgrover1013-star/bolbet/actions/workflows/ci.yml)
+
+**Live:** https://bolbet-three.vercel.app (log in as `meera` / `Password@123`)
+
 A campus prediction game (bet clout, never money), built as:
 
 | Folder | What it is |
@@ -7,7 +11,7 @@ A campus prediction game (bet clout, never money), built as:
 | `frontend/` | React 18 + Vite app: Redux Toolkit, Context API, React Router, axios. One file per component, page, hook, slice and API module. |
 | `backend/`  | Node.js + Express REST API that talks to MySQL through stored procedures and views. |
 | `database/` | MySQL 8 scripts: schema, indexes, functions, views, procedures, triggers, seed data, users/grants, events, and the use-case demo script. |
-| `docs/`     | Design notes for the DBMS report: ER diagram, schema, normalization, use cases. |
+| `docs/`     | [DBMS_PROJECT.md](docs/DBMS_PROJECT.md): ER diagram, schema, normalization, use cases. [CAPSTONE.md](docs/CAPSTONE.md): planning, testing, performance, dashboard, production config, deployment, code review log. |
 
 ## 1. Install the database (MySQL 8)
 
@@ -40,17 +44,40 @@ npm run dev                 # http://localhost:5173
 
 Log in with **meera / Password@123** (all demo accounts use this password) or create your own account.
 
+## Scripts
+
+| Folder | Command | Does |
+|---|---|---|
+| frontend | `npm run dev` | dev server (hot reload, `/api` proxied to the backend) |
+| frontend | `npm test` | 116 Jest + React Testing Library tests (unit, integration, UI) |
+| frontend | `npm run test:coverage` | tests + coverage report in `frontend/coverage/` |
+| frontend | `npm run lint` | ESLint (React + hooks rules) |
+| frontend | `npm run build` / `npm run preview` | production build / serve it locally |
+| frontend | `npm run check` | lint + test + build (what CI runs) |
+| backend | `npm run dev` / `npm start` | API with / without auto-restart |
+| backend | `npm run check` | syntax check of every backend file |
+| backend | `npm run smoke` | 19 end-to-end checks against a running API (creates and deletes one test bet) |
+
+GitHub Actions (`.github/workflows/ci.yml`) runs on every push: frontend lint, tests and build; backend check; and a job that
+installs the database on MySQL 8, runs the use-case script, starts the API and runs the smoke test.
+
+Frontend settings (API URL, poll interval, app name, Redux DevTools) come from `frontend/.env.development` /
+`.env.production`; see `frontend/.env.example`. They are public. Never put secrets in a `VITE_` variable.
+
 ## Project layout
 
 ```
 frontend/src/
   api/          axios instance + interceptors, one module per resource
-  store/        Redux Toolkit slices (bets, wallet, feed, wall) + logger middleware
+  config/       appConfig.js: every environment-dependent setting in one place
+  store/        Redux Toolkit slices (bets, wallet, feed, wall), memoised selectors, logger middleware
   context/      Auth, Toast, Settings, Composer providers
-  hooks/        13 custom hooks (useForm, useDebounce, useInfiniteScroll ...)
-  components/   ui/, form/, bets/, wall/, shows/, profile/, layout/
-  pages/        one file per route
+  hooks/        15 custom hooks (useForm, useDebounce, useSortableData, useHasPassed ...)
+  components/   ui/, form/, bets/, wall/, dashboard/, perf/, shows/, profile/, layout/
+  pages/        one file per route, lazy-loaded (see routes.js)
+  test/         test helpers: renderWithProviders, fixtures, setup
   styles/       one CSS file per area
+  *.test.jsx    tests live next to the code they test
 backend/src/
   config/       env + MySQL pool (callProcedure helper)
   middleware/   auth (bearer token), validation, error handler
@@ -100,4 +127,4 @@ Vercel cannot host MySQL itself, so the API needs a cloud MySQL 8 database (e.g.
    - `DB_SSL=true`, plus `DB_SSL_CA` if your provider gives you a CA certificate
 3. Redeploy (`vercel deploy --prod`).
 
-Until the database is configured, the site loads but shows "Can't reach the BOLBET server".
+Until the database is configured, the site loads but shows "BOLBET can't reach its server right now".

@@ -4,7 +4,9 @@ dist/
 *.log
 .vercel
 
-.vercel
 .env.*
 !.env.example
 *.pem
+!frontend/.env.development
+!frontend/.env.production
+coverage/

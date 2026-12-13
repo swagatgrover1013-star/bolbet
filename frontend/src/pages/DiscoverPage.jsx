@@ -60,7 +60,7 @@ export default function DiscoverPage() {
         <Dropdown label="Sort" items={SORTS} value={sortBy} onSelect={setSortBy} align="right" />
       </div>
       {searching && search.status === "success" && (
-        <p className="result-meta">{shows.length} result{shows.length === 1 ? "" : "s"} for "{query}"</p>
+        <p className="result-meta">{shows.length} result{shows.length === 1 ? "" : "s"} for “{query}”</p>
       )}
 
       <div className="grid">{body}</div>
@@ -76,7 +76,7 @@ export default function DiscoverPage() {
             </div>
           )}
           {scrollEnabled && <div ref={sentinelRef} className="sentinel" />}
-          {!browser.hasMore && <div className="load-row">That's every show. You've reached the end.</div>}
+          {!browser.hasMore && <div className="load-row">That’s every show. You’ve reached the end.</div>}
         </>
       )}
       <p className="credit">TV data from <a href="https://www.tvmaze.com/api" target="_blank" rel="noopener noreferrer">TVMaze</a> (CC BY-SA).</p>

@@ -1,4 +1,4 @@
-import { useEffect, useRef } from "react";
+import { Suspense, useEffect, useRef } from "react";
 import { useDispatch, useSelector } from "react-redux";
 import { Routes, Route, useLocation } from "react-router-dom";
 import Navbar from "./components/layout/Navbar";
@@ -6,25 +6,17 @@ import Footer from "./components/layout/Footer";
 import ScrollToTop from "./components/layout/ScrollToTop";
 import ApiStatusBanner from "./components/layout/ApiStatusBanner";
 import ErrorBoundary from "./components/ui/ErrorBoundary";
-import HomePage from "./pages/HomePage";
-import BetsPage from "./pages/BetsPage";
-import DiscoverPage from "./pages/DiscoverPage";
-import WallPage from "./pages/WallPage";
-import LeaderboardPage from "./pages/LeaderboardPage";
-import ProfilePage from "./pages/ProfilePage";
-import JoinPage from "./pages/JoinPage";
-import LoginPage from "./pages/LoginPage";
-import HowPage from "./pages/HowPage";
-import LabPage from "./pages/LabPage";
-import NotFoundPage from "./pages/NotFoundPage";
+import PageLoader from "./components/ui/PageLoader";
+import { ROUTES, NotFoundPage } from "./routes";
 import { fetchBets, selectBets } from "./store/betsSlice";
 import { fetchFeed } from "./store/feedSlice";
 import { useAuth } from "./context/AuthContext";
 import { useToast } from "./context/ToastContext";
 import { useSettings } from "./context/SettingsContext";
 import { useInterval } from "./hooks/useInterval";
+import { config } from "./config/appConfig";
 
-const POLL_MS = 15000;
+const POLL_MS = config.pollMs;
 
 export default function App() {
   const dispatch = useDispatch();
@@ -81,19 +73,15 @@ export default function App() {
       <ApiStatusBanner />
       <main>
         <ErrorBoundary key={location.pathname}>
-          <Routes>
-            <Route path="/" element={<HomePage />} />
-            <Route path="/bets" element={<BetsPage />} />
-            <Route path="/discover" element={<DiscoverPage />} />
-            <Route path="/wall" element={<WallPage />} />
-            <Route path="/leaderboard" element={<LeaderboardPage />} />
-            <Route path="/profile" element={<ProfilePage />} />
-            <Route path="/join" element={<JoinPage />} />
-            <Route path="/login" element={<LoginPage />} />
-            <Route path="/how" element={<HowPage />} />
-            <Route path="/lab" element={<LabPage />} />
-            <Route path="*" element={<NotFoundPage />} />
-          </Routes>
+          {/* Lazy pages suspend while their chunk downloads; PageLoader shows meanwhile. */}
+          <Suspense fallback={<PageLoader />}>
+            <Routes>
+              {ROUTES.map(({ path, component: Page }) => (
+                <Route key={path} path={path} element={<Page />} />
+              ))}
+              <Route path="*" element={<NotFoundPage />} />
+            </Routes>
+          </Suspense>
         </ErrorBoundary>
       </main>
       <Footer />

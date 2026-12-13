@@ -1,33 +1,36 @@
-import { useState } from "react";
+import { lazy, memo, Suspense, useState } from "react";
 import { useDispatch } from "react-redux";
 import { useNavigate } from "react-router-dom";
 import Icon from "../ui/Icon";
 import OptionButton from "./OptionButton";
-import ShareModal from "./ShareModal";
+import Countdown from "./Countdown";
 import { voteOnBet, deleteBet, toggleReaction } from "../../store/betsSlice";
 import { fetchFeed } from "../../store/feedSlice";
 import { useToast } from "../../context/ToastContext";
 import { useSettings } from "../../context/SettingsContext";
 import { useAuth } from "../../context/AuthContext";
-import { useNow } from "../../hooks/useNow";
+import { useHasPassed } from "../../hooks/useHasPassed";
 import { CATEGORY_COLOUR, CATEGORY_ICON, REACTIONS } from "../../data/constants";
-import { formatTimeLeft, totalVotes } from "../../utils/format";
+import { totalVotes } from "../../utils/format";
 
-export default function BetCard({ bet }) {
+// Lazy loading: the share modal (canvas drawing code) is only downloaded
+// the first time someone opens it, not with every bet card.
+const ShareModal = lazy(() => import("./ShareModal"));
+
+function BetCard({ bet }) {
   const dispatch = useDispatch();
   const navigate = useNavigate();
   const toast = useToast();
   const { play } = useSettings();
   const { user } = useAuth();
-  const now = useNow();
+  const timeIsUp = useHasPassed(bet.closesAt);              // flips once, no per-second re-render
   const [sharing, setSharing] = useState(false);
   const [busy, setBusy] = useState(false);
 
   const total = totalVotes(bet);
   const percentA = total === 0 ? 50 : Math.round(bet.votesA / total * 100);
   const showBars = bet.myVote !== null || bet.closed;     // percentages appear after you vote
-  const msLeft = bet.closesAt - now;
-  const expired = !bet.closed && msLeft <= 0;              // waiting for the server to resolve it
+  const expired = !bet.closed && timeIsUp;                 // waiting for the server to resolve it
   const mine = Boolean(user && bet.creatorId === user.id);
 
   function requireLogin(action) {
@@ -87,9 +90,7 @@ export default function BetCard({ bet }) {
     <article className="bet">
       <div className="bet-top">
         <span className="category">{bet.category}</span>
-        <span className={"timer" + (bet.closed || msLeft < 3600000 ? " soon" : "")}>
-          {bet.closed ? "CLOSED" : formatTimeLeft(msLeft)}
-        </span>
+        <Countdown closesAt={bet.closesAt} closed={bet.closed} />
       </div>
       <Icon name={CATEGORY_ICON[bet.category] || "dice"} size={28} color={CATEGORY_COLOUR[bet.category]} />
       <div className="question">{bet.question}</div>
@@ -122,7 +123,18 @@ export default function BetCard({ bet }) {
         )}
       </div>
 
-      <ShareModal bet={bet} open={sharing} onClose={() => setSharing(false)} />
+      {sharing && (
+        <Suspense fallback={null}>
+          <ShareModal bet={bet} open={sharing} onClose={() => setSharing(false)} />
+        </Suspense>
+      )}
     </article>
   );
 }
+
+/*
+ * React.memo: skip re-rendering a card when its `bet` prop is the same object.
+ * Redux Toolkit (Immer) keeps unchanged bets as the same object after an update,
+ * so typing in the search box or voting on ONE bet no longer re-renders every card.
+ */
+export default memo(BetCard);

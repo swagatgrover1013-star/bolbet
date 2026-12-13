@@ -6,15 +6,16 @@ import { useSettings } from "../../context/SettingsContext";
 import { useComposer } from "../../context/ComposerContext";
 import { useAuth } from "../../context/AuthContext";
 import { avatarUrl } from "../../utils/format";
+import { preloadRoute } from "../../routes";
 
 const NAV = [
   { to: "/", label: "Home" }, { to: "/bets", label: "Bets" }, { to: "/discover", label: "Discover" },
-  { to: "/wall", label: "Wall" }, { to: "/leaderboard", label: "Leaderboard" }
+  { to: "/wall", label: "Wall" }, { to: "/leaderboard", label: "Leaderboard" }, { to: "/dashboard", label: "Dashboard" }
 ];
 const MORE = [
   { value: "/profile", label: "Profile" }, { value: "/join", label: "Join / Register" },
   { value: "/login", label: "Log in" }, { value: "/how", label: "How it works" },
-  { value: "/lab", label: "Under the hood" }
+  { value: "/lab", label: "Under the hood" }, { value: "/performance", label: "Performance lab" }
 ];
 
 export default function Navbar() {
@@ -32,7 +33,8 @@ export default function Navbar() {
         <Link to="/" className="logo">BOL<span>BET</span></Link>
         <div className="nav-links">
           {NAV.map(n => (
-            <NavLink key={n.to} to={n.to} end={n.to === "/"} className={({ isActive }) => (isActive ? "active" : "")}>
+            <NavLink key={n.to} to={n.to} end={n.to === "/"} className={({ isActive }) => (isActive ? "active" : "")}
+                     onMouseEnter={() => preloadRoute(n.to)} onFocus={() => preloadRoute(n.to)}>
               {n.label}
             </NavLink>
           ))}

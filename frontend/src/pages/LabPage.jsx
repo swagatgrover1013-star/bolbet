@@ -22,7 +22,10 @@ const HOOKS_USED = [
   ["useInterval", "Polls the backend for new bets, results and feed items."],
   ["useClickOutside", "Closes dropdowns when you click elsewhere."],
   ["useNow", "One shared clock for every countdown, via useSyncExternalStore."],
-  ["useActionLog", "Subscribes to the Redux logger middleware (the Action log tab)."]
+  ["useActionLog", "Subscribes to the Redux logger middleware (the Action log tab)."],
+  ["useHasPassed", "Flips to true once at a given time (bet closing) instead of re-rendering every second."],
+  ["useSortableData", "Memoised column sorting for the dashboard table; empty values always last."],
+  ["useRenderCount", "Counts a component's renders for the Performance lab, without causing extra renders."]
 ];
 
 const DB_OBJECTS = [

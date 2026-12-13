@@ -1,12 +1,13 @@
 import axios from "axios";
 import { storage } from "../utils/storage";
 import { sleep } from "../utils/format";
+import { config as appConfig } from "../config/appConfig";
 
 export const TOKEN_KEY = "bolbet-token";
 export const LOGOUT_EVENT = "bolbet:session-expired";
 
-/* Our own backend. In development Vite forwards /api to http://localhost:5000. */
-export const api = axios.create({ baseURL: import.meta.env.VITE_API_URL || "/api", timeout: 12000 });
+/* Our own backend (VITE_API_URL). In development Vite forwards /api to http://localhost:5000. */
+export const api = axios.create({ baseURL: appConfig.apiUrl, timeout: 12000 });
 
 /* Third-party APIs (TVMaze, GitHub). Separate instance so our token is never sent to them. */
 export const external = axios.create({ timeout: 12000 });

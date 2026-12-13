@@ -1,3 +1,4 @@
+import { memo } from "react";
 import { useDispatch } from "react-redux";
 import { useNavigate } from "react-router-dom";
 import Icon from "../ui/Icon";
@@ -6,7 +7,7 @@ import { useToast } from "../../context/ToastContext";
 import { useAuth } from "../../context/AuthContext";
 import { avatarUrl, timeAgo } from "../../utils/format";
 
-export default function PostCard({ post, busy, onEdit }) {
+function PostCard({ post, busy, onEdit }) {
   const dispatch = useDispatch();
   const navigate = useNavigate();
   const toast = useToast();
@@ -56,3 +57,7 @@ export default function PostCard({ post, busy, onEdit }) {
     </article>
   );
 }
+
+// Props are a post object (kept by reference by Redux), a boolean and a state
+// setter (always the same function), so memo lets unchanged posts skip re-rendering.
+export default memo(PostCard);
